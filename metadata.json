@@ -1,0 +1,6 @@
+{
+  "name": "TraceSure",
+  "description": "End-to-end food supply chain traceability, cold-chain compliance, quality control, and recall readiness platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

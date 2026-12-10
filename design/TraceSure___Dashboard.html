@@ -1,0 +1,833 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraceSure — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="baadab5cfb70ddf8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F172A',
+        'on-navy': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#87C695',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#82F5C1',
+        'light-on-secondary-container': '#00714E',
+        'light-tertiary': '#2A3146',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#40485D',
+        'light-on-tertiary-container': '#AFB7D0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0D1C2E',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0D1C2E',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#96D5A3',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#96D5A3',
+        'dark-on-primary': '#00391A',
+        'dark-primary-container': '#14532D',
+        'dark-on-primary-container': '#87C695',
+        'dark-secondary': '#68DBA9',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#25A475',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#BEC6E0',
+        'dark-on-tertiary': '#283044',
+        'dark-tertiary-container': '#40485D',
+        'dark-on-tertiary-container': '#AFB7D0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#051425',
+        'dark-on-background': '#D5E3FC',
+        'dark-surface': '#051425',
+        'dark-surface-dim': '#051425',
+        'dark-surface-bright': '#2C3A4D',
+        'dark-surface-container-lowest': '#010F20',
+        'dark-surface-container-low': '#0D1C2E',
+        'dark-surface-container': '#122032',
+        'dark-surface-container-high': '#1D2B3D',
+        'dark-surface-container-highest': '#283648',
+        'dark-on-surface': '#D5E3FC',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#D5E3FC',
+        'dark-inverse-on-surface': '#233144',
+        'dark-inverse-primary': '#2E6A41',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Encode Sans"', 'sans-serif'],
+        'headline': ['"Encode Sans"', 'sans-serif'],
+        'title': ['"Encode Sans"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-light-surface">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+    <!-- Fixed Left Navigation Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-navy text-on-navy flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter min-h-screen border-r border-light-tertiary">
+      <!-- Top: Brand + 8 Primary Navigation Buttons -->
+      <div class="flex flex-col gap-6 p-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="Dashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-DEFAULT">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-secondary text-light-on-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-navy leading-none">TraceSure</span>
+              <span class="font-label text-label-sm text-light-on-primary-container">Food Traceability</span>
+            </div>
+          </a>
+          <button type="button" class="lg:hidden p-1.5 rounded-DEFAULT text-light-on-primary-container hover:text-on-navy" aria-label="Close navigation" onclick="toggleSidebar(false)">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- 8 Main Navigation Buttons -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="Dashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#suppliers" onclick="handleNavNotice(&#39;Suppliers &amp; Materials&#39;)" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="warehouse" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Suppliers &amp; Materials</span>
+          </a>
+          <a href="#production" onclick="handleNavNotice(&#39;Production &amp; Batches&#39;)" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="factory" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Production &amp; Batches</span>
+          </a>
+          <a href="../traceability/Traceability.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="git-branch" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Traceability</span>
+          </a>
+          <a href="#quality" onclick="handleNavNotice(&#39;Quality Control&#39;)" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Quality Control</span>
+          </a>
+          <a href="#inventory" onclick="handleNavNotice(&#39;Inventory &amp; Shipments&#39;)" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="truck" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Inventory &amp; Shipments</span>
+          </a>
+          <a href="#recalls" onclick="handleNavNotice(&#39;Recalls &amp; Incidents&#39;)" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <i data-lucide="alert-octagon" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Recalls &amp; Incidents</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">1</span>
+          </a>
+          <a href="#reports" onclick="handleNavNotice(&#39;Reports &amp; Analytics&#39;)" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Reports &amp; Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom: Secondary Options + User Profile -->
+      <div class="p-4 border-t border-light-tertiary flex flex-col gap-3">
+        <div class="flex items-center gap-2 px-1">
+          <button type="button" onclick="handleNavNotice(&#39;Settings&#39;)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-md transition-colors duration-state-change" title="Settings">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Settings</span>
+          </button>
+          <button type="button" onclick="handleNavNotice(&#39;Help &amp; Support&#39;)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-md transition-colors duration-state-change" title="Help &amp; Support">
+            <i data-lucide="life-buoy" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Help</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 px-2 py-2 rounded-DEFAULT bg-light-tertiary/60">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8FIeofa71orhIBxxxOJaUloP4OznwlPEVGOAkWVimG-0JQZjv6e4N8woCKhB9YkxCO5eZ4tlr6ab90ZPipQPqpVZhYjWK7byEWaREj86u_CkDgFhJef9hEbGxJO6yUakK0WA3vUb3f5jXdiuMzieQ0StGp-ramYn5tF4LmtywVFhvoxeq9IZCqM1fCF4_vyiWh3a-Ze6J9rNuhfbjnc73ng_5mnHwBNwb3zmXLGpHqXQCPb3I" alt="Ananya Sharma" class="w-9 h-9 rounded-full object-cover border border-light-secondary shrink-0" data-stitch-original-src="c5b88970121af56f===../../images/avatar_ananya.jpg">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-on-navy truncate">Ananya Sharma</p>
+            <p class="font-body text-body-sm text-light-on-primary-container truncate">QA &amp; Compliance Lead</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Consistent Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 flex items-center justify-between gap-4">
+        <!-- Left: Mobile Menu + Breadcrumb & Page Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" class="lg:hidden p-2 rounded-DEFAULT border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-light-outline">
+              <span>Operations</span>
+              <i data-lucide="chevron-right" class="w-3 h-3" aria-hidden="true"></i>
+              <span class="text-light-primary">Dashboard</span>
+            </nav>
+            <h1 class="font-headline text-title-lg text-light-on-surface truncate">Traceability Overview</h1>
+          </div>
+        </div>
+
+        <!-- Center/Right: Global Search + Date Filter + Notifications + Profile + Primary Action -->
+        <div class="flex items-center gap-3">
+          <div class="relative hidden md:block w-64 xl:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input id="global-search" type="search" placeholder="Search batch ID, lot, supplier..." aria-label="Global search" class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+          </div>
+
+          <!-- Date Filter -->
+          <div class="hidden sm:flex items-center">
+            <label for="date-range" class="sr-only">Date range</label>
+            <select id="date-range" class="py-2 pl-3 pr-8 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              <option value="30d">Last 30 Days</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="90d">Last Quarter</option>
+            </select>
+          </div>
+
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (4 unread)" onclick="toggleNotifications()" class="relative inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">4</span>
+              </span>
+            </button>
+
+            <!-- Notification Popover -->
+            <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg z-30 p-4">
+              <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+                <span class="font-title text-title-md text-light-on-surface">Active Alerts (4)</span>
+                <button type="button" onclick="toggleNotifications()" class="font-label text-label-sm text-light-primary hover:underline">Close</button>
+              </div>
+              <div class="divide-y divide-light-outline-variant">
+                <div class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-light-error mt-1.5 shrink-0"></span>
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Temp Excursion · RM-2026-002</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Hyderabad Cold Hub · 14m ago</p>
+                  </div>
+                </div>
+                <div class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-warning mt-1.5 shrink-0"></span>
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Near-Expiry · RM-2026-005</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Raw Milk expires in 3 days</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Menu Trigger -->
+          <button type="button" onclick="handleNavNotice(&#39;User Profile&#39;)" class="hidden xl:flex items-center gap-2 pl-1 pr-2 py-1 rounded-DEFAULT hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8FIeofa71orhIBxxxOJaUloP4OznwlPEVGOAkWVimG-0JQZjv6e4N8woCKhB9YkxCO5eZ4tlr6ab90ZPipQPqpVZhYjWK7byEWaREj86u_CkDgFhJef9hEbGxJO6yUakK0WA3vUb3f5jXdiuMzieQ0StGp-ramYn5tF4LmtywVFhvoxeq9IZCqM1fCF4_vyiWh3a-Ze6J9rNuhfbjnc73ng_5mnHwBNwb3zmXLGpHqXQCPb3I" alt="Ananya Sharma" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="c5b88970121af56f===../../images/avatar_ananya.jpg">
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-light-outline"></i>
+          </button>
+
+          <!-- Primary Action Button -->
+          <a href="../traceability/Traceability.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md sm:text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+            <i data-lucide="git-branch" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Trace Batch</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-4 lg:p-6 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <!-- Welcome Banner -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Welcome back, Ananya</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Real-time batch genealogy, cold-chain compliance, and recall readiness across Hyderabad, Vijayawada, Bengaluru, and Chennai.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+              <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+              <span>FSSAI &amp; ISO 22005 Compliant</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- 6 KPI Cards -->
+        <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Suppliers</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-surface-container-low text-light-primary">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="font-display text-headline-lg text-light-on-surface tabular-nums">48</p>
+              <span class="font-label text-label-sm text-success">+3 verified</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Active Material Lots</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-surface-container-low text-light-primary">
+                <i data-lucide="boxes" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="font-display text-headline-lg text-light-on-surface tabular-nums">342</p>
+              <span class="font-label text-label-sm text-success">98.2% QA</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Production Batches</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-surface-container-low text-light-secondary">
+                <i data-lucide="factory" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="font-display text-headline-lg text-light-on-surface tabular-nums">128</p>
+              <span class="font-label text-label-sm text-light-on-surface-variant">14 active</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Finished Products</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-surface-container-low text-light-secondary">
+                <i data-lucide="package-check" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="font-display text-headline-lg text-light-on-surface tabular-nums">89.4k</p>
+              <span class="font-label text-label-sm text-success">5 core SKUs</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pending Inspections</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-warning-container text-on-warning-container">
+                <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="font-display text-headline-lg text-light-on-surface tabular-nums">9</p>
+              <span class="font-label text-label-sm text-warning">3 urgent</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-error/40 rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-error">Active Alerts</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-error-container text-light-on-error-container">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="font-display text-headline-lg text-light-error tabular-nums">4</p>
+              <span class="font-label text-label-sm text-light-error">1 recall open</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 2: Batch Traceability Overview (8 cols) + Critical Alerts Panel (4 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <!-- Batch Traceability Overview -->
+          <section class="xl:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Batch Traceability Overview</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Instant forward &amp; backward genealogy check across active production lots</p>
+              </div>
+              <a href="../traceability/Traceability.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline">
+                <span>Open Full Genealogy</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Interactive Quick Trace Bar -->
+            <div class="flex flex-col sm:flex-row gap-2.5 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
+              <div class="relative flex-1">
+                <i data-lucide="qr-code" class="w-4 h-4 text-light-outline absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+                <input id="quick-trace-input" type="text" value="FB-2026-001" aria-label="Enter Batch ID" class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              </div>
+              <button type="button" onclick="runQuickTrace()" class="px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                Run Quick Trace
+              </button>
+            </div>
+
+            <!-- Mini Visual Genealogy Preview -->
+            <div id="quick-trace-preview" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-center">
+              <div class="p-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-outline">1. Supplier</span>
+                <span class="font-title text-title-md text-light-on-surface truncate">FreshFarm Foods</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Hyderabad</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT border border-light-secondary bg-success-container/40 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-secondary">2. Raw Material</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">RM-2026-001</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Raw Milk · 4,200 L</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-outline">3. Production</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">PO-2026-041</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Pasteurization Line 2</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT border border-light-primary bg-light-surface-container-low flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">4. Finished Batch</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">FB-2026-001</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Whole Milk · 8,100 u</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-outline">5. Distributor</span>
+                <span class="font-title text-title-md text-light-on-surface truncate">Deccan Fresh</span>
+                <span class="font-body text-body-sm text-success">Delivered · Bengaluru</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-light-outline-variant">
+              <div class="flex items-center gap-6">
+                <div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Avg. Trace Speed</span>
+                  <p class="font-title text-title-md text-light-primary tabular-nums">1.1 seconds</p>
+                </div>
+                <div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Chain Completeness</span>
+                  <p class="font-title text-title-md text-success tabular-nums">99.6%</p>
+                </div>
+                <div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Mock Recall Readiness</span>
+                  <p class="font-title text-title-md text-light-on-surface tabular-nums">Grade A+</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Critical Alerts Panel -->
+          <section class="xl:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-light-on-surface">Critical Alerts</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">2 Critical</span>
+            </div>
+
+            <div class="flex flex-col gap-3 flex-1">
+              <article class="p-3.5 rounded-DEFAULT border border-light-error/40 bg-light-error-container/35 flex flex-col gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-error">
+                    <i data-lucide="thermometer" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Cold-Chain Excursion</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-error tabular-nums">RM-2026-002</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface">Tomato Sauce concentrate exceeded 8.4°C for 22m at Hyderabad Hub. 2 downstream batches flagged.</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">GreenField Agro</span>
+                  <a href="../traceability/Traceability.html" class="font-label text-label-sm text-light-error hover:underline">Trace Impact →</a>
+                </div>
+              </article>
+
+              <article class="p-3.5 rounded-DEFAULT border border-light-error/40 bg-light-error-container/35 flex flex-col gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-error">
+                    <i data-lucide="alert-octagon" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Active Recall Case #RC-09</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-error tabular-nums">FB-2026-004</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface">Seal integrity failure on Packaged Juice 1L (Chennai). 64% distributor recovery completed.</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">3 Distributors</span>
+                  <button type="button" onclick="handleNavNotice(&#39;Recalls &amp; Incidents&#39;)" class="font-label text-label-sm text-light-error hover:underline">Open Case →</button>
+                </div>
+              </article>
+
+              <article class="p-3.5 rounded-DEFAULT border border-warning/40 bg-warning-container/40 flex flex-col gap-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-warning">
+                    <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Near-Expiry Warning</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-warning tabular-nums">RM-2026-005</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface">1,450 L Raw Milk expires in 72 hours at Vijayawada Cold Room B.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Row 3: Inventory Status Chart (5 cols) + Expiring Materials & Products (7 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <!-- Inventory Status Chart -->
+          <section class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Inventory Status by Hub</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Stock health across 4 regional warehouses</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface tabular-nums">114,800 kg/L</span>
+            </div>
+
+            <!-- Clean Horizontal Stacked Bar Chart -->
+            <div class="flex flex-col gap-4 py-2">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="font-label text-label-md text-light-on-surface">Hyderabad Hub</span>
+                  <span class="text-light-on-surface-variant tabular-nums">42,400 units</span>
+                </div>
+                <div class="h-3 w-full rounded-full bg-light-surface-container-low overflow-hidden flex">
+                  <div class="bg-light-primary h-full" style="width: 72%" title="Available 72%"></div>
+                  <div class="bg-light-secondary h-full" style="width: 18%" title="Reserved 18%"></div>
+                  <div class="bg-warning h-full" style="width: 7%" title="Near-Expiry 7%"></div>
+                  <div class="bg-light-error h-full" style="width: 3%" title="Expired/Hold 3%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="font-label text-label-md text-light-on-surface">Bengaluru Cold Storage</span>
+                  <span class="text-light-on-surface-variant tabular-nums">31,200 units</span>
+                </div>
+                <div class="h-3 w-full rounded-full bg-light-surface-container-low overflow-hidden flex">
+                  <div class="bg-light-primary h-full" style="width: 68%"></div>
+                  <div class="bg-light-secondary h-full" style="width: 24%"></div>
+                  <div class="bg-warning h-full" style="width: 6%"></div>
+                  <div class="bg-light-error h-full" style="width: 2%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="font-label text-label-md text-light-on-surface">Vijayawada Depot</span>
+                  <span class="text-light-on-surface-variant tabular-nums">23,600 units</span>
+                </div>
+                <div class="h-3 w-full rounded-full bg-light-surface-container-low overflow-hidden flex">
+                  <div class="bg-light-primary h-full" style="width: 60%"></div>
+                  <div class="bg-light-secondary h-full" style="width: 22%"></div>
+                  <div class="bg-warning h-full" style="width: 14%"></div>
+                  <div class="bg-light-error h-full" style="width: 4%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="font-label text-label-md text-light-on-surface">Chennai Distribution</span>
+                  <span class="text-light-on-surface-variant tabular-nums">17,600 units</span>
+                </div>
+                <div class="h-3 w-full rounded-full bg-light-surface-container-low overflow-hidden flex">
+                  <div class="bg-light-primary h-full" style="width: 76%"></div>
+                  <div class="bg-light-secondary h-full" style="width: 16%"></div>
+                  <div class="bg-warning h-full" style="width: 5%"></div>
+                  <div class="bg-light-error h-full" style="width: 3%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-4 pt-3 border-t border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary"></span>Available (70%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-light-secondary"></span>Reserved (20%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-warning"></span>Near-Expiry (7%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-light-error"></span>Quarantined (3%)</span>
+            </div>
+          </section>
+
+          <!-- Recent Production Activity -->
+          <section class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Recent Production Activity</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Latest finished batches linked to raw material lots</p>
+              </div>
+              <button type="button" onclick="handleNavNotice(&#39;Production &amp; Batches&#39;)" class="font-label text-label-md text-light-primary hover:underline">View All Orders</button>
+            </div>
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Batch ID</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Product</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Input Lot</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Output Qty</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">FB-2026-001</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Milk (Pasteurized 1L)</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">RM-2026-001</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">8,100 units</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">FB-2026-002</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Wheat Flour (5kg)</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">RM-2026-003</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">4,500 bags</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">In Progress</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">FB-2026-003</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Tomato Sauce (500g)</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">RM-2026-002</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">6,200 jars</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">On Hold</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">FB-2026-005</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Spices Blend (200g)</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">RM-2026-007</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface tabular-nums">12,000 packs</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Row 4: Expiring Materials & Products (5 cols) + Recent Shipments (7 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <!-- Expiring Materials & Products -->
+          <section class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-light-on-surface">Expiring Materials &amp; Products</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Next 7 Days</span>
+            </div>
+            <div class="divide-y divide-light-outline-variant">
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Raw Milk · <span class="font-mono text-mono-sm text-light-primary">RM-2026-005</span></p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">FreshFarm Foods · Vijayawada Depot</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">3 days left</span>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Packaged Juice · <span class="font-mono text-mono-sm text-light-primary">FB-2026-008</span></p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">2,400 cartons · Chennai Hub</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">5 days left</span>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Organic Turmeric · <span class="font-mono text-mono-sm text-light-primary">RM-2026-009</span></p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">PureHarvest Suppliers · Hyderabad</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">6 days left</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Recent Shipments -->
+          <section class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Recent Shipments</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Active distributor dispatches with cold-chain telemetry</p>
+              </div>
+              <button type="button" onclick="handleNavNotice(&#39;Inventory &amp; Shipments&#39;)" class="font-label text-label-md text-light-primary hover:underline">Track All</button>
+            </div>
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Shipment ID</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Batch</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Route</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Distributor</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Delivery</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface tabular-nums">SHP-8841</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">FB-2026-001</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Hyderabad → Bengaluru</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Deccan Fresh Retail</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Delivered</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface tabular-nums">SHP-8842</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">FB-2026-002</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Vijayawada → Chennai</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Southern Grocers Co.</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">In Transit</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface tabular-nums">SHP-8843</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-error tabular-nums">FB-2026-004</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Chennai → Bengaluru</td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Metro Mart Logistics</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Recall Hold</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notice for Unbuilt Sibling Screens -->
+  <div id="proto-toast" class="hidden fixed bottom-5 right-5 z-50 bg-navy text-on-navy px-4 py-3 rounded-md shadow-lg flex items-center gap-3">
+    <i data-lucide="info" class="w-4 h-4 text-light-secondary"></i>
+    <span id="proto-toast-text" class="font-body text-body-sm">Navigating to module...</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleNotifications() {
+      const pop = document.getElementById('notif-popover');
+      pop.classList.toggle('hidden');
+    }
+
+    function runQuickTrace() {
+      const val = (document.getElementById('quick-trace-input').value || '').trim().toUpperCase();
+      if (val) {
+        window.location.href = '../traceability/Traceability.html?batch=' + encodeURIComponent(val);
+      }
+    }
+
+    function handleNavNotice(screenName) {
+      const toast = document.getElementById('proto-toast');
+      const text = document.getElementById('proto-toast-text');
+      text.textContent = screenName + ' screen is ready to generate next.';
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+  </script>
+
+
+</body></html>

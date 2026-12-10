@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraceSure — Recalls &amp; Incidents</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="baadab5cfb70ddf8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F172A',
+        'on-navy': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#87C695',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#82F5C1',
+        'light-on-secondary-container': '#00714E',
+        'light-tertiary': '#2A3146',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#40485D',
+        'light-on-tertiary-container': '#AFB7D0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0D1C2E',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0D1C2E',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#96D5A3',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#96D5A3',
+        'dark-on-primary': '#00391A',
+        'dark-primary-container': '#14532D',
+        'dark-on-primary-container': '#87C695',
+        'dark-secondary': '#68DBA9',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#25A475',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#BEC6E0',
+        'dark-on-tertiary': '#283044',
+        'dark-tertiary-container': '#40485D',
+        'dark-on-tertiary-container': '#AFB7D0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#051425',
+        'dark-on-background': '#D5E3FC',
+        'dark-surface': '#051425',
+        'dark-surface-dim': '#051425',
+        'dark-surface-bright': '#2C3A4D',
+        'dark-surface-container-lowest': '#010F20',
+        'dark-surface-container-low': '#0D1C2E',
+        'dark-surface-container': '#122032',
+        'dark-surface-container-high': '#1D2B3D',
+        'dark-surface-container-highest': '#283648',
+        'dark-on-surface': '#D5E3FC',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#D5E3FC',
+        'dark-inverse-on-surface': '#233144',
+        'dark-inverse-primary': '#2E6A41',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Encode Sans"', 'sans-serif'],
+        'headline': ['"Encode Sans"', 'sans-serif'],
+        'title': ['"Encode Sans"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-light-surface">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+    <!-- Fixed Left Navigation Sidebar (Exact Shell Parity) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-navy text-on-navy flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter min-h-screen border-r border-light-tertiary">
+      <div class="flex flex-col gap-6 p-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-DEFAULT">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-secondary text-light-on-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-navy leading-none">TraceSure</span>
+              <span class="font-label text-label-sm text-light-on-primary-container">Food Traceability</span>
+            </div>
+          </a>
+          <button type="button" class="lg:hidden p-1.5 rounded-DEFAULT text-light-on-primary-container hover:text-on-navy" aria-label="Close navigation" onclick="toggleSidebar(false)">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- 8 Main Navigation Buttons -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="../suppliers/SuppliersAndMaterials.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="warehouse" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Suppliers &amp; Materials</span>
+          </a>
+          <a href="../production/ProductionAndBatches.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="factory" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Production &amp; Batches</span>
+          </a>
+          <a href="../traceability/Traceability.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="git-branch" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Traceability</span>
+          </a>
+          <a href="../quality/QualityControl.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Quality Control</span>
+          </a>
+          <a href="../inventory/InventoryAndShipments.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="truck" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Inventory &amp; Shipments</span>
+          </a>
+          <a href="RecallsAndIncidents.html" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <i data-lucide="alert-octagon" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Recalls &amp; Incidents</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">1</span>
+          </a>
+          <a href="#reports" onclick="handleNavNotice(&#39;Reports &amp; Analytics&#39;)" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Reports &amp; Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom: Secondary Options + User Profile -->
+      <div class="p-4 border-t border-light-tertiary flex flex-col gap-3">
+        <div class="flex items-center gap-2 px-1">
+          <button type="button" onclick="handleNavNotice(&#39;Settings&#39;)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-md transition-colors duration-state-change" title="Settings">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Settings</span>
+          </button>
+          <button type="button" onclick="handleNavNotice(&#39;Help &amp; Support&#39;)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-DEFAULT text-light-surface-dim hover:bg-light-tertiary hover:text-on-navy font-label text-label-md transition-colors duration-state-change" title="Help &amp; Support">
+            <i data-lucide="life-buoy" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Help</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 px-2 py-2 rounded-DEFAULT bg-light-tertiary/60">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8FIeofa71orhIBxxxOJaUloP4OznwlPEVGOAkWVimG-0JQZjv6e4N8woCKhB9YkxCO5eZ4tlr6ab90ZPipQPqpVZhYjWK7byEWaREj86u_CkDgFhJef9hEbGxJO6yUakK0WA3vUb3f5jXdiuMzieQ0StGp-ramYn5tF4LmtywVFhvoxeq9IZCqM1fCF4_vyiWh3a-Ze6J9rNuhfbjnc73ng_5mnHwBNwb3zmXLGpHqXQCPb3I" alt="Ananya Sharma" class="w-9 h-9 rounded-full object-cover border border-light-secondary shrink-0" data-stitch-original-src="c5b88970121af56f===../../images/avatar_ananya.jpg">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-on-navy truncate">Ananya Sharma</p>
+            <p class="font-body text-body-sm text-light-on-primary-container truncate">QA &amp; Compliance Lead</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Consistent Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" class="lg:hidden p-2 rounded-DEFAULT border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+              <span>Operations</span>
+              <i data-lucide="chevron-right" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+              <span class="text-light-primary">Recalls &amp; Incidents</span>
+            </nav>
+            <h1 class="font-headline text-title-lg text-light-on-surface">Recalls &amp; Incidents</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden md:block w-64 xl:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input id="global-search" type="search" placeholder="Search recall ID, batch, or distributor..." aria-label="Global search" oninput="filterRecalls()" class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+          </div>
+
+          <div class="hidden sm:flex items-center">
+            <label for="rec-date-range" class="sr-only">Date range</label>
+            <select id="rec-date-range" class="py-2 pl-3 pr-8 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              <option value="30d">Last 30 Days</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="90d">Last Quarter</option>
+            </select>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (4 unread)" onclick="handleNavNotice(&#39;Notification Center&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+
+          <button type="button" onclick="handleNavNotice(&#39;User Profile&#39;)" class="hidden xl:flex items-center gap-2 pl-1 pr-2 py-1 rounded-DEFAULT hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8FIeofa71orhIBxxxOJaUloP4OznwlPEVGOAkWVimG-0JQZjv6e4N8woCKhB9YkxCO5eZ4tlr6ab90ZPipQPqpVZhYjWK7byEWaREj86u_CkDgFhJef9hEbGxJO6yUakK0WA3vUb3f5jXdiuMzieQ0StGp-ramYn5tF4LmtywVFhvoxeq9IZCqM1fCF4_vyiWh3a-Ze6J9rNuhfbjnc73ng_5mnHwBNwb3zmXLGpHqXQCPb3I" alt="Ananya Sharma" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="c5b88970121af56f===../../images/avatar_ananya.jpg">
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-light-outline"></i>
+          </button>
+
+          <!-- Primary Action Button: Create Recall -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openRecallModal(true)" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md sm:text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error transition-opacity duration-state-change">
+            <i data-lucide="alert-octagon" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Create Recall</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 lg:p-6 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <!-- Critical Warning Banner -->
+        <section aria-label="Critical Recall Warning" class="p-4 rounded-md border border-light-error/50 bg-light-error-container/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-error text-light-on-error shrink-0">
+              <i data-lucide="siren" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">CLASS I CRITICAL RECALL</span>
+                <span class="font-mono text-mono-sm text-light-error tabular-nums">RC-2026-09 · FB-2026-004</span>
+              </div>
+              <p class="font-title text-title-md text-light-on-surface mt-1">Packaged Juice (1L) — Cap Seal Integrity Failure</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">3 distributors notified across Chennai &amp; Bengaluru. 2,304 of 3,600 cartons recovered (64%).</p>
+            </div>
+          </div>
+          <a href="../traceability/Traceability.html?batch=FB-2026-004" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-sm hover:opacity-90">
+            <i data-lucide="git-branch" class="w-4 h-4"></i>
+            <span>Trace Affected Lots</span>
+          </a>
+        </section>
+
+        <!-- 4 KPI Cards -->
+        <section aria-label="Recall KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-error/40 rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-error">Active Recalls</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-error-container text-light-on-error-container">
+                <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p id="kpi-active-recalls" class="font-display text-headline-lg text-light-error tabular-nums">1</p>
+              <span class="font-label text-label-sm text-light-error">Class I Urgent</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-warning/40 rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-warning">Under Investigation</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-warning-container text-on-warning-container">
+                <i data-lucide="search-check" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-display text-headline-lg text-warning tabular-nums">2</p>
+              <span class="font-label text-label-sm text-warning">QA review open</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Affected Batches</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-error-container text-light-on-error-container">
+                <i data-lucide="boxes" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-display text-headline-lg text-light-on-surface tabular-nums">3</p>
+              <span class="font-label text-label-sm text-light-error">14,300 units</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Resolved Cases</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-success-container text-on-success-container">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-display text-headline-lg text-success tabular-nums">12</p>
+              <span class="font-label text-label-sm text-success">99.4% recovery</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 2: Active Recall Cases Table (7 cols) + Recall Case Detail & 5-Stage Progress Tracker (5 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Recall Cases Table -->
+          <section class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col">
+            <div class="p-5 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Recall &amp; Incident Cases</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Select a case to inspect affected batches, distributor notifications, and recovery progress.</p>
+              </div>
+              <button type="button" onclick="openRecallModal(true)" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-sm hover:opacity-90">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Create Recall</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Recall ID</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Incident &amp; Product</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Batch ID</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Severity</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Created</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recalls-table-body" class="divide-y divide-light-outline-variant">
+                  <tr onclick="selectRecall(&#39;RC-2026-09&#39;)" class="cursor-pointer bg-light-error-container/20 hover:bg-light-surface-container-low transition-colors">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-error tabular-nums">RC-2026-09</td>
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-md text-light-on-surface">Cap Seal Integrity Failure</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Packaged Juice (1L)</p>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-error tabular-nums">FB-2026-004</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">Critical</span></td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">07 Dec 2026</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Active</span></td>
+                  </tr>
+                  <tr onclick="selectRecall(&#39;RC-2026-08&#39;)" class="cursor-pointer hover:bg-light-surface-container-low transition-colors">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-warning tabular-nums">RC-2026-08</td>
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-md text-light-on-surface">Cold-Chain Temp Excursion</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Tomato Paste / Sauce</p>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-warning tabular-nums">RM-2026-002</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">High</span></td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">08 Dec 2026</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Investigating</span></td>
+                  </tr>
+                  <tr onclick="selectRecall(&#39;RC-2026-07&#39;)" class="cursor-pointer hover:bg-light-surface-container-low transition-colors">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">RC-2026-07</td>
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-md text-light-on-surface">Label Allergen Misprint</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Wheat Flour (5kg)</p>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">FB-2025-118</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Moderate</span></td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">19 Nov 2026</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Resolved</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Recall Case Detail + 5-Stage Progress Tracker -->
+          <aside aria-label="Recall Case Details" class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <div>
+                <span id="rc-det-id" class="font-mono text-mono-sm text-light-error tabular-nums">RC-2026-09 · FB-2026-004</span>
+                <h3 id="rc-det-title" class="font-headline text-headline-md text-light-on-surface mt-0.5">Cap Seal Integrity Failure</h3>
+                <p id="rc-det-sub" class="font-body text-body-sm text-light-on-surface-variant">Packaged Juice (1L) · Chennai Bottling Line</p>
+              </div>
+              <span id="rc-det-badge" class="px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Active</span>
+            </div>
+
+            <!-- 5-Stage Recall Progress Tracker -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">Recall Progress Tracker</span>
+                <span id="rc-det-pct" class="font-mono text-mono-sm text-light-error tabular-nums">64% Recovered</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5 text-center">
+                <span class="py-1.5 px-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">1. Invest.</span>
+                <span class="py-1.5 px-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">2. Batches</span>
+                <span class="py-1.5 px-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">3. Notify</span>
+                <span class="py-1.5 px-1 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">4. Recover</span>
+                <span class="py-1.5 px-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">5. Resolve</span>
+              </div>
+            </div>
+
+            <!-- Affected Raw Materials, Finished Batches & Shipments -->
+            <div class="p-3 rounded-DEFAULT bg-light-surface-container-low flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Affected Chain</span>
+              <p id="rc-det-chain" class="font-mono text-mono-sm text-light-on-surface">RM-2026-010 (Fruit Pulp) → FB-2026-004 → SHP-8843</p>
+            </div>
+
+            <!-- Affected Distributors & Notification Status -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-light-on-surface">Distributor Notification &amp; Recovery</span>
+              <div id="rc-det-dists" class="divide-y divide-light-outline-variant">
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-title text-title-md text-light-on-surface">Metro Mart Logistics</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">1,800 cartons · Bengaluru</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Notified · 72%</span>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-title text-title-md text-light-on-surface">Southern Grocers Co.</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">1,200 cartons · Chennai</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Notified · 55%</span>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-title text-title-md text-light-on-surface">Deccan Fresh Retail</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">600 cartons · Hyderabad</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">100% Held</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Row 3: Incident Reporting Form (5 cols) + CAPA Tracking & Recall History (7 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Incident Reporting Form -->
+          <section class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface">Report New Incident</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Log customer complaints, transit excursions, or lab anomalies for QA triage.</p>
+            </div>
+            <form onsubmit="submitIncident(event)" class="flex flex-col gap-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="inc-batch" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Batch / Lot ID</label>
+                  <input id="inc-batch" type="text" required placeholder="e.g. FB-2026-003" class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant font-mono text-mono-sm">
+                </div>
+                <div>
+                  <label for="inc-type" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Incident Type</label>
+                  <select id="inc-type" class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant font-body text-body-sm">
+                    <option value="Cold-Chain Excursion">Cold-Chain Excursion</option>
+                    <option value="Packaging Defect">Packaging Defect</option>
+                    <option value="Customer Complaint">Customer Complaint</option>
+                    <option value="Contamination Alert">Contamination Alert</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="inc-desc" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Incident Description</label>
+                <textarea id="inc-desc" rows="3" required placeholder="Describe observed defect, affected hub, and immediate containment..." class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant font-body text-body-sm"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-DEFAULT bg-navy text-on-navy font-label text-label-md hover:opacity-95">Submit Incident Report</button>
+            </form>
+          </section>
+
+          <!-- Corrective & Preventive Actions (CAPA) Tracking -->
+          <section class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Corrective &amp; Preventive Actions (CAPA)</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Root-cause remediation tasks linked to recalls and QA failures</p>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">3 Active CAPAs</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">CAPA ID</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Action Item</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Owner</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Due Date</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">CAPA-01</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Recalibrate Cap Torque Head #3 (Chennai Line)</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Arun Patel</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">10 Dec 2026</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Progress</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">CAPA-02</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Enforce 6°C Transit Alert with GreenField Agro</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Ananya Sharma</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">12 Dec 2026</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Verified</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">CAPA-03</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Dual-check Allergen Label Barcode Scanner</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface">Karthik Rao</td>
+                    <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">22 Nov 2026</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Recall Modal -->
+  <div id="create-recall-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-light-scrim/50 p-4" role="dialog" aria-modal="true" aria-labelledby="rec-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-xl w-full max-w-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between">
+        <h2 id="rec-modal-title" class="font-headline text-title-lg text-light-error">Initiate Recall Case</h2>
+        <button type="button" onclick="openRecallModal(false)" aria-label="Close modal" class="p-1.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="saveRecall(event)" class="p-6 flex flex-col gap-4">
+        <div>
+          <label for="rec-title" class="block font-label text-label-md text-light-on-surface mb-1">Incident Title</label>
+          <input id="rec-title" type="text" required placeholder="e.g. Suspected Foreign Particle" class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant font-body text-body-sm">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="rec-batch" class="block font-label text-label-md text-light-on-surface mb-1">Affected Batch ID</label>
+            <input id="rec-batch" type="text" required value="FB-2026-003" class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant font-mono text-mono-sm">
+          </div>
+          <div>
+            <label for="rec-sev" class="block font-label text-label-md text-light-on-surface mb-1">Severity</label>
+            <select id="rec-sev" class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant font-body text-body-sm">
+              <option value="Critical">Critical (Class I)</option>
+              <option value="High">High (Class II)</option>
+              <option value="Moderate">Moderate (Class III)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="rec-reason" class="block font-label text-label-md text-light-on-surface mb-1">Reason &amp; Description</label>
+          <textarea id="rec-reason" rows="3" required placeholder="Specify root cause and immediate containment instructions..." class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant font-body text-body-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="openRecallModal(false)" class="px-4 py-2 rounded-DEFAULT border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md hover:opacity-90">Initiate Recall</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notice -->
+  <div id="proto-toast" class="hidden fixed bottom-5 right-5 z-50 bg-navy text-on-navy px-4 py-3 rounded-md shadow-lg flex items-center gap-3">
+    <i data-lucide="info" class="w-4 h-4 text-light-secondary"></i>
+    <span id="proto-toast-text" class="font-body text-body-sm">Action ready.</span>
+  </div>
+
+  <script>
+    const RECALLS = {
+      'RC-2026-09': {
+        id: 'RC-2026-09 · FB-2026-004', title: 'Cap Seal Integrity Failure', sub: 'Packaged Juice (1L) · Chennai Bottling Line',
+        badge: 'Active', cls: 'bg-light-error-container text-light-on-error-container', pct: '64% Recovered',
+        chain: 'RM-2026-010 (Fruit Pulp) → FB-2026-004 → SHP-8843'
+      },
+      'RC-2026-08': {
+        id: 'RC-2026-08 · RM-2026-002', title: 'Cold-Chain Temp Excursion', sub: 'Tomato Paste / Sauce · Hyderabad Hub',
+        badge: 'Investigating', cls: 'bg-warning-container text-on-warning-container', pct: '100% Contained (Pre-Dispatch)',
+        chain: 'RM-2026-002 (GreenField Agro) → PO-2026-044 → FB-2026-003'
+      },
+      'RC-2026-07': {
+        id: 'RC-2026-07 · FB-2025-118', title: 'Label Allergen Misprint', sub: 'Wheat Flour (5kg) · Vijayawada Mill',
+        badge: 'Resolved', cls: 'bg-success-container text-on-success-container', pct: '100% Recovered',
+        chain: 'RM-2025-091 → FB-2025-118 → 4 Distributors Closed'
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+
+    function selectRecall(id) {
+      const r = RECALLS[id];
+      if (!r) return;
+      document.getElementById('rc-det-id').textContent = r.id;
+      document.getElementById('rc-det-title').textContent = r.title;
+      document.getElementById('rc-det-sub').textContent = r.sub;
+      const b = document.getElementById('rc-det-badge');
+      b.textContent = r.badge;
+      b.className = 'px-2.5 py-1 rounded-full font-label text-label-sm ' + r.cls;
+      document.getElementById('rc-det-pct').textContent = r.pct;
+      document.getElementById('rc-det-chain').textContent = r.chain;
+    }
+
+    function filterRecalls() {
+      const q = (document.getElementById('global-search').value || '').toLowerCase();
+      document.querySelectorAll('#recalls-table-body tr').forEach(r => {
+        r.style.display = (!q || r.textContent.toLowerCase().includes(q)) ? '' : 'none';
+      });
+    }
+
+    function openRecallModal(open) {
+      document.getElementById('create-recall-modal').classList.toggle('hidden', !open);
+    }
+
+    function saveRecall(e) {
+      e.preventDefault();
+      const title = document.getElementById('rec-title').value.trim();
+      const batch = document.getElementById('rec-batch').value.trim();
+      const sev = document.getElementById('rec-sev').value;
+      const rcId = 'RC-2026-' + Math.floor(10 + Math.random() * 89);
+      const tbody = document.getElementById('recalls-table-body');
+      const tr = document.createElement('tr');
+      tr.className = 'cursor-pointer bg-light-error-container/20 hover:bg-light-surface-container-low transition-colors';
+      tr.innerHTML = `
+        <td class="px-4 py-3 font-mono text-mono-sm text-light-error tabular-nums">${rcId}</td>
+        <td class="px-4 py-3"><p class="font-title text-title-md text-light-on-surface">${title}</p><p class="font-body text-body-sm text-light-on-surface-variant">New Recall Case</p></td>
+        <td class="px-4 py-3 font-mono text-mono-sm text-light-error tabular-nums">${batch}</td>
+        <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">${sev}</span></td>
+        <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums">09 Dec 2026</td>
+        <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Active</span></td>
+      `;
+      tbody.prepend(tr);
+      const kpi = document.getElementById('kpi-active-recalls');
+      kpi.textContent = String(parseInt(kpi.textContent, 10) + 1);
+      openRecallModal(false);
+      e.target.reset();
+      handleNavNotice('Initiated ' + rcId);
+    }
+
+    function submitIncident(e) {
+      e.preventDefault();
+      const batch = document.getElementById('inc-batch').value.trim();
+      e.target.reset();
+      handleNavNotice('Incident report logged for ' + batch);
+    }
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function handleNavNotice(msg) {
+      const toast = document.getElementById('proto-toast');
+      document.getElementById('proto-toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+  </script>
+
+
+</body></html>
